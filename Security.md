@@ -41,8 +41,6 @@ This part is important to consider to mitigate any problems that might rise due 
   - Some sort of secured (possibly remote) storage.
 - Follow the [README](https://github.com/codeuniversity/code-idp) to properly set up these variables/files.
 
-<br>
-
 ## Guardrails Against Insecure Code
 
 #### Potential Security Issues Introduced by Beginners: 
