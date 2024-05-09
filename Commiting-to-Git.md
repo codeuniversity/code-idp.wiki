@@ -19,7 +19,8 @@
 # Making Good Commits
 - Try to make smaller, but more frequent commits throughout the day, as it's easier to fix and review
 - Add a descriptive message of `what kind of changes were made`, and `why they were neccessary`
-- Use prefixes in commit messages
+<br>
+- Use prefixes in commit messages:
 
   - `When ADDING a new function`
 
@@ -44,12 +45,12 @@
     ```
     UPD: < what has been updated >
     ```
+<br>
 
 - Committing not fully-functional additions is possible if `all tests pass` and nothing breaks because of it.
 - Every commit should be logically connected to one another, if it contains the word `and`, split it into multiple commits
-- Use the `git add -p` command to prepare and verify the contents of the commit before finalizing it
-  - `git diff --cached` to review
-- `Avoid force push unless really neccessary`
+- Use the `git add -p` command to prepare and verify the contents of the commit before finalizing it and `git diff --cached` to review
+- **Avoid force push unless really neccessary**
 
 ## Good vs. Bad Commit Examples
 - `Some tips about writing helpful commit messages:`
