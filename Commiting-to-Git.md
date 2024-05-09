@@ -13,8 +13,8 @@
 ```
 
 - `Main Branch:` As the name says, the main branch, which is to be stable, tested version → `main/`
-- `Feature Branch:` For ongoing development, connected sets of changes, merged back into main once done → `feature/`
-- `Hotfix Branch:` Used for critical bug fixes on main, undergo review before merging back → `hotfix/`
+- `Feature Branch:` Derived from the main branch. For ongoing development, connected sets of changes, merged back into main once reviewed. These branches should preferably be short lived to minimise divergence from the main branch. → `feature/`
+- `Hotfix Branch:` Used for critical bug fixes on main. After the fix, they should be merged back into both the main and feature branches to ensure that the fix is added into the ongoing development process.  → `hotfix/`
 
 ## Branch Management
 
@@ -32,6 +32,11 @@
 **Regular Maintenance**
 - Every now and then to go back and check on the unused braches and review them to see if they should be deleted as this can make the repository a lot cleaner.
 
+# Version Control Best Practices
+- **Consistent Pulls**: Regularly pull from the main branch to keep your feature branches up-to-date.
+- **Protect Main Branch**: We do not allow direct pushes to the main branch, insteas we use pull requests to merge changes, making sure that they are reviewed and tested before integration.
+- **Atomic Commits**: Make sure each commit is self-contained and can be understood on their own.
+- **Branch Deletion**: As mentioned above, regularly delete old branches that have been merged or abandoned to keep your repository organized.
 
 # Making Good Commits
 - Try to make smaller, but more frequent commits throughout the day, as it's easier to fix and review
