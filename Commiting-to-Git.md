@@ -16,6 +16,23 @@
 - `Feature Branch:` For ongoing development, connected sets of changes, merged back into main once done → `feature/`
 - `Hotfix Branch:` Used for critical bug fixes on main, undergo review before merging back → `hotfix/`
 
+## Branch Management
+
+**Creating Branches**
+- Always create a new branch for each new feature or bug fix, so the code stays organized and isolated from the main codebase.
+
+**Life Cycle of Branches**
+- **Feature Branches:** Merge feature branches back into the main branch once the feature is complete, tested, and reviewed. 
+   - Ideally we want to avoid long lived branches, which can accumulate a significant number of changes, making merging difficult to do.
+- **Hotfix Branches:** These branches should be merged back as soon as the fix is complete and verified.
+
+**Deleting Branches**
+- After a branch has been successfully merged into main, it should be deleted to keep the repository clean and manageable.
+
+**Regular Maintenance**
+- Every now and then to go back and check on the unused braches and review them to see if they should be deleted as this can make the repository a lot cleaner.
+
+
 # Making Good Commits
 - Try to make smaller, but more frequent commits throughout the day, as it's easier to fix and review
 - Add a descriptive message of `what kind of changes were made`, and `why they were neccessary`
