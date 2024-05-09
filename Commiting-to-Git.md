@@ -124,9 +124,16 @@ Why they’re bad:
 
 ## Using `git stash`
 
-- **Managing Changes**: If you need to quickly switch between branches but you don't want to commit your current work:
-  - **Stash Your Changes**: `git stashs` to save your current state. You can always go back to your previous branch without committing half-done work.
-  - **Apply Stashed Changes**: Use `git stash pop` to apply the saved changes after switching back or to another branch.
+- **Managing Changes**: Use `git stash` to save your current state temporarily if you need to switch branches without committing half-done work. This is also super helpful in maintaining a clean history.
+
+  - **Stash Your Changes**: Use `git stash` and clean your working directory, putting it back to the last commit state.
+  
+  - **List Stashed Changes**: Use `git stash list` to view all stashed changesets.
+
+  - **Apply Stashed Changes**: Use `git stash pop` to apply the most recently stashed changes and remove them from the stash. Alternatively, `git stash apply` applies the changes but keeps them in the stash for potential re-use.
+
+  - **Clearing Stashes**: When you no longer need the stashed changes, you can clear your stash with `git stash clear` to keep your stash list clean.
+
 
 
 ## Helpful Resources
