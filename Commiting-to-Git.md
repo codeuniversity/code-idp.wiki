@@ -1,8 +1,20 @@
 # Branching Model & Workflow details
 
-- `Main Branch:` As the name says, the main branch, which is to be stable, tested version
-- `Feature Branches:` For ongoing development, connected sets of changes, merged back into main once done
-- `Hotfix Branches:` Used for critical bug fixes on main, undergo review before merging back
+```
++---------+       +-------------------+
+|  Main   |<------+   Hotfix Branch   |
++----^----+       +--------^----------+
+     |                     |
+     |                     |
+     |               +-----+------+
+     +-------------> |   Feature  |
+                     |   Branch   |
+                     +------------+
+```
+
+- `Main Branch:` As the name says, the main branch, which is to be stable, tested version → `main/`
+- `Feature Branch:` For ongoing development, connected sets of changes, merged back into main once done → `feature/`
+- `Hotfix Branch:` Used for critical bug fixes on main, undergo review before merging back → `hotfix/`
 
 # Making Good Commits
 - Try to make smaller, but more frequent commits throughout the day, as it's easier to fix and review
@@ -32,19 +44,66 @@
     ```
     UPD: < what has been updated >
     ```
+
 - Committing not fully-functional additions is possible if `all tests pass` and nothing breaks because of it.
 - Every commit should be logically connected to one another, if it contains the word `and`, split it into multiple commits
--  Use `git rebase` to have linear history
 - Use the `git add -p` command to prepare and verify the contents of the commit before finalizing it
   - `git diff --cached` to review
-- Avoid `force push` unless really neccessary
+- `Avoid force push unless really neccessary`
 
-
+## Good vs. Bad Commit Examples
 - `Some tips about writing helpful commit messages:`
   - Separate the title from the body with a blank line
   - Subject line <= `50 characters` + [imperative mood](https://en.wikipedia.org/wiki/Imperative_mood)
   - Use the body to explain what and why vs. how.
   - Body <= `72 characters` + `why` and `how`
+
+**Good Commit Example**: <br>
+<img src="https://cdn.discordapp.com/attachments/1238119667537809499/1238121408803115078/Screenshot_2024-05-09_at_15.32.17.png?ex=663e21eb&is=663cd06b&hm=04b0567c9f0b90b267974946cea33220486f9962f06f6aea53b466f493569cd4&" width=70%><br>
+Why it’s good:
+
+- **Clear Prefix**: Uses a prefix "UPD" to indicate that it's an update, which is part of the standard convention.
+- **Descriptive**: Clearly describes what was done (updating a YAML file) and why (to include an update option).
+- **Scope Limited**: Focuses on a single change which makes it easier to understand the purpose and impact of the commit.
+<br>
+
+**Bad Commit Example**: <br>
+<img src="https://cdn.discordapp.com/attachments/1238119667537809499/1238121574276792352/Screenshot_2024-05-09_at_15.33.02.png?ex=663e2212&is=663cd092&hm=f47749e50afb5d3e4e6b38cb1744bdcf0ef8728db80be1d78b2eb5b32f03231a&" width=50%><br>
+
+Why they’re bad:
+
+- **Non-descriptive Messages**: The commit messages are vague, do not convey the purpose of the changes.
+- **Inconsistent Naming**: They do not follow a clear or agreed-upon naming convention which makes them harder to track in the version history. *(granted this did not exist back then, but it is the best example I have now, sorry Julius)*
+- **Should Have Been Squashed**: We have opted to squash merge to maintain a clean history, however this was merged as singular commits, making it more difficult to maintain a clean history.
+
+
+## Handling Merge Conflicts
+
+- [Merge conflicts](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts) can arise when multiple branches have edited the same part of the same file. Here's how to resolve them:
+  - **Use `git mergetool`**: This will opens a GUI that you can use to resolve conflicts manually. Configure your preferred tool in your Git configuration with `git config --global merge.tool <toolname>`.
+  - **Manual Resolution**: Open the conflict and look for the lines marked with conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`). Edit the file to fix the conflicts, then click `git add` the file to mark it as resolved.
+  - **Command Line:** Alternatively, you can solve the conflict through the [command line](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
+
+## Rebasing vs. Merging
+
+- Know when to rebase and when to merge to maintain a clean and efficient project history:
+  - **Use `git rebase` for Feature Branches**: Before creating a pull request (PR), rebase your feature branch onto the latest commit of the `Main` branch. This practice helps create a nicer history, which simplifies both navigation and troubleshooting in the project history. Also when updates from `Main` branch are added into the feature branch you can spare merge conflicts.
+  - **Use Pull Requests for Integrating Completed Features and Hotfixes**: Once the feature or hotfix branch is fully tested and approved, squash merge it back into the `Main` branch using a pull request.
+
+### Interactive Rebasing
+
+- **Cleaning Up Commits**: You can use `git rebase -i` for interactive rebasing, which allows you to modify commits: rewrite, delete, and squash commits before they are merged into main.
+
+
+### Additional Tips:
+- **Rebasing Best Practices**: Always pull and rebase (`git pull --rebase`) your feature branches before pushing your changes to remote repositories to minimize conflicts and ensure your branch is up to date with the `Main` branch. `This step should always be completed before opening a new pull request.`
+
+
+## Using `git stash`
+
+- **Managing Changes**: If you need to quickly switch between branches but you don't want to commit your current work:
+  - **Stash Your Changes**: `git stashs` to save your current state. You can always go back to your previous branch without committing half-done work.
+  - **Apply Stashed Changes**: Use `git stash pop` to apply the saved changes after switching back or to another branch.
 
 
 ## Helpful Resources
@@ -53,3 +112,6 @@
 - [A Successful Git Branching Model](http://nvie.com/posts/a-successful-git-branching-model/)
 - [Git-Flow Cheatsheet](http://danielkummer.github.io/git-flow-cheatsheet/)
 - [Using Git-Flow to Automate Your Git Branching Workflow](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/)
+- [Learn Git Branching](https://learngitbranching.js.org/)
+- [GitHub Learning Lab](https://github.com/apps/github-learning-lab)
+- [Git Visual Cheat Sheet](http://ndpsoftware.com/git-cheatsheet.html)
