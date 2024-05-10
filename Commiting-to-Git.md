@@ -51,7 +51,7 @@ Always create a new branch for each new feature or bug fix, so the code stays or
 # Making Good Commits
 - Try to make smaller, but more frequent commits throughout the day, as it's easier to fix and review
 - Add a descriptive message of `what kind of changes were made`, and `why they were neccessary`
-<br>
+
 - Use prefixes in commit messages:
 
   - When `ADDING` a new function
