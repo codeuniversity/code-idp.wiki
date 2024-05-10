@@ -18,19 +18,29 @@
 
 ## Branch Management
 
-**Creating Branches**
-- Always create a new branch for each new feature or bug fix, so the code stays organized and isolated from the main codebase.
+### **Creating Branches**
+Always create a new branch for each new feature or bug fix, so the code stays organized and isolated from the main codebase.
 
-**Life Cycle of Branches**
+**Naming the Branches**
+- Always follow the formatting style to maintain cleanliness and consistency, and to prevent the pre-commit hook from flagging it.<br>
+
+**Example of a good branch name**<br>
+<img src="https://cdn.discordapp.com/attachments/1238119667537809499/1238447685493854298/Screenshot_2024-05-10_at_13.08.54.png?ex=663f51c9&is=663e0049&hm=1a2fd463a7c772c62be9a3649be1ce4be8336b644752ee19350294b334f5894c&">
+- The branch follows the `feature/` naming convention when adding in new features. 
+- The branch has a good descriptive name.
+
+**Example of a bad branch name:** <br>
+<img src="https://cdn.discordapp.com/attachments/1238119667537809499/1238449162379329546/Screenshot_2024-05-10_at_13.14.43.png?ex=663f5329&is=663e01a9&hm=4d7b041a209bc31079ddaa92d0f2e66ecbcd05d43aafb85b188c7f18754a2548&">
+- The branch does not follow the formatting style, and `pre-hook` will flag this now, preventing you from pushing it to the repository.
+
+### **Life Cycle of Branches**
 - **Feature Branches:** Merge feature branches back into the main branch once the feature is complete, tested, and reviewed. 
    - Ideally we want to avoid long lived branches, which can accumulate a significant number of changes, making merging difficult to do.
 - **Hotfix Branches:** These branches should be merged back as soon as the fix is complete and verified.
+- **Regular Maintenance:** Every now and then to go back and check on the unused braches and review them to see if they should be deleted as this can make the repository a lot cleaner.
 
-**Deleting Branches**
+### **Deleting Branches**
 - After a branch has been successfully merged into main, it should be deleted to keep the repository clean and manageable.
-
-**Regular Maintenance**
-- Every now and then to go back and check on the unused braches and review them to see if they should be deleted as this can make the repository a lot cleaner.
 
 # Version Control Best Practices
 - **Consistent Pulls**: Regularly pull from the main branch to keep your feature branches up-to-date.
@@ -44,25 +54,25 @@
 <br>
 - Use prefixes in commit messages:
 
-  - `When ADDING a new function`
+  - When `ADDING` a new function
 
     ```sh
     ADD: < what has been added >
     ```
 
-  - `When FIXING an error`
+  - When `FIXING` an error
 
     ```sh
     FIX: Bug < [what bug] > [description]
     ```
 
-  - `When REMOVING code, files`
+  - When `REMOVING` code, files
 
     ```sh
     DEL: < what has been removed >
     ```
 
-  - `When UPDATING something`
+  - When `UPDATING` something
 
     ```sh
     UPD: < what has been updated >
