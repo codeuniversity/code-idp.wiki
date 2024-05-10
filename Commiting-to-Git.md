@@ -46,25 +46,25 @@
 
   - `When ADDING a new function`
 
-    ```
+    ```sh
     ADD: < what has been added >
     ```
 
   - `When FIXING an error`
 
-    ```
+    ```sh
     FIX: Bug < [what bug] > [description]
     ```
 
   - `When REMOVING code, files`
 
-    ```
+    ```sh
     DEL: < what has been removed >
     ```
 
   - `When UPDATING something`
 
-    ```
+    ```sh
     UPD: < what has been updated >
     ```
 <br>
@@ -134,7 +134,52 @@ Why they’re bad:
 
   - **Clearing Stashes**: When you no longer need the stashed changes, you can clear your stash with `git stash clear` to keep your stash list clean.
 
+# Git Hooks
+To maintain our standards for commit messages and branch names, we utilize [Git Hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks).
 
+## Commit-msg Hook
+There is a hook in place to prevent the team from doing commit messages that are not aligned with our designated format. `ADD:, FIX:, DEL:, or UPD:`
+> This script will automatically check the format of your commit messages. If a commit message does not adhere to the format, the commit will be rejected until corrected.
+
+### Setting Up the Commit Message Hook
+1. **Navigate to the hooks directory:**
+```sh
+cd .git/hooks
+```
+2. **Create or edit the `commit-msg` file:**
+
+   - To create or open the file in a terminal:
+     ```sh
+     touch commit-msg
+     ```
+
+   - If you prefer using Visual Studio Code:
+     ```sh
+     code commit-msg
+     ```
+
+3. **Add the following script to it:**
+```sh
+#!/bin/sh
+# Check if the commit message follows our agreed on format
+
+# Read the commit message from file
+commit_message=$(cat $1)
+
+# Check if commit message follows format
+if ! echo "$commit_message" | grep -Eq '^(ADD:|FIX:|DEL:|UPD:) .+'
+then
+    echo "Invalid commit message: '$commit_message'"
+    echo "Commit messages must start with ADD:, FIX:, DEL:, or UPD: e.g. ADD: New feature"
+    exit 1
+fi
+
+echo "Commit message follows format."
+```
+4. **Make the script executable:**
+```sh
+chmod +x commit-msg
+```
 
 ## Helpful Resources
 
