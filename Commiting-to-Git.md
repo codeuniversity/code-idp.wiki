@@ -181,6 +181,61 @@ echo "Commit message follows format."
 chmod +x commit-msg
 ```
 
+## Pre-push Hook for Branch Names
+This hook is in place to maintain a consistency between all of the branch names that we have so we do not have situations such as:
+- `feature/`
+- `feat/`
+- `features/`
+> This hook ensures that all branch names adhere to our naming convention: main, feature/*, or hotfix/*.
+
+### Setting Up the Pre-push Hook
+1. **Navigate to the hooks directory:**
+```sh
+cd .git/hooks
+```
+2. **Create or edit the `pre-push` file:**
+
+   - To create or open the file in a terminal:
+     ```sh
+     touch pre-push
+     ```
+
+   - If you prefer using Visual Studio Code:
+     ```sh
+     code pre-push
+     ```
+3. **Add the following script to it:**
+```sh
+#!/bin/sh
+# Check if branch name follows our agreed on format
+
+# Get current branch name
+branch_name=$(git rev-parse --abbrev-ref HEAD)
+
+# Check if the branch name fits format
+if ! echo "$branch_name" | grep -Eq "^(main|feature/.+|hotfix/.+)$"; then
+    echo "Error: Branch name '$branch_name' does not fit our naming convention"
+    echo "Allowed patterns: 'main', 'feature/*', 'hotfix/*'"
+    exit 1
+fi
+
+echo "Branch name fits naming convention."
+exit 0
+```
+
+4. **Make the script executable:**
+```sh
+chmod +x pre-push
+```
+
+#### How to Rename an Incorrectly Named Branch
+If the pre-push hook flags your branch as incorrectly named, you can do so with the following command before pushing:
+```
+git branch -m new-branch-name
+```
+- Replace `new-branch-name` with the correct format following our naming convention. 
+- After renaming the branch, you can proceed with your push, and the pre-push hook will validate the new name.
+
 ## Helpful Resources
 
 - [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
