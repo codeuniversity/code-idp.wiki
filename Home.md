@@ -1,1 +1,18 @@
-Welcome to the code-idp wiki!
+# Welcome to the `code-idp` Wiki!
+
+Welcome to our Wiki, designed to guide you through our developmen processes, best practices, and guidelines. <br> 
+This resource is here to support both new and existing team members by providing information that allows a smooth and better collaboration.
+
+## What You Will Find In Here
+This wiki is organized into several key sections, each tailored to address different aspects of our development workflow:
+- **[Comitting to Git](https://github.com/codeuniversity/code-idp/wiki/Commiting-to-Git)**: Learn about our branching models, commit practices, and how we use Git hooks to maintain code quality.
+- **[Developer Guide](https://github.com/codeuniversity/code-idp/wiki/Developer-Guide)**: Learn about our collaboration guidelines, including code reviews, issue management, and conflict resolution.
+- **[Testing The Code](https://github.com/codeuniversity/code-idp/wiki/Testing-Guideline)**: Learn about our testing strategies and how we integrate testing into our CI/CD processes.
+- **[Writing the Code](https://github.com/codeuniversity/code-idp/wiki/Writing-the-Code)**: Learn about our coding standards, naming conventions, and the best practices we follow to write clean, maintainable code.
+- **[Security](https://github.com/codeuniversity/code-idp/wiki/Security)**: Learn about our security protocols, from how we handle sensitive data to how we protect our code from vulnerabilities.
+- **[Process Optimization & Efficiency](https://github.com/codeuniversity/code-idp/wiki/Process-Optimization-&-Efficiency)**: Learn about how we improve our processes through agile practices and feedback loops.
+- Resources -> WIP
+
+
+
+
