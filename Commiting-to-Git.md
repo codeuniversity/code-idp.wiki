@@ -36,7 +36,7 @@ We use a structured branching model that works best for our team collaboration, 
 
 ## Branch Integration with CI/CD
 - **Automated Testing:** Every push to any branch triggers automated tests to validate changes.
-- **Build and Deployment Automation:** Successful commits lead to automatic builds through our workflows.
+- **Build and Deployment Automation:** Commits merged into the main branch after passing reviews trigger automatic builds and deployments through our pipeline. 
 - **Git Hooks and CI/CD:** We utilize Git hooks such to ensure that only code adhering to our standards triggers the CI/CD, which maintains code quality and reduces the chance of production issues.
 
 # Commit Practices
