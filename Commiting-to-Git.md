@@ -11,7 +11,7 @@
                      |   Branch   |
                      +------------+
 ```
-We use a structured branching model that works best for our team collaboration, while. ensuring that our main branch always remains stable and release-ready.
+We use a structured branching model that works best for our team collaboration, while ensuring that our main branch always remains stable and release-ready.
 
 **Key Branch Types:**
 - `Main Branch:` As the name says, the main branch, which is to be stable, tested version → `main/`
@@ -33,6 +33,11 @@ We use a structured branching model that works best for our team collaboration, 
 - **Short-Lived Feature Branches:** Merged back into main after completion to reduce complexity and integration challenges
 - **Hotfixes for Rapid Integration:** Critical fixes are rapidly deployed and integrated across all development
 - **Regular Pruning:** Regularly review and delete merged or uneccessary branches to maintain a clean repository.
+
+## Branch Integration with CI/CD
+- **Automated Testing:** Every push to any branch triggers automated tests to validate changes.
+- **Build and Deployment Automation:** Successful commits lead to automatic builds through our workflows.
+- **Git Hooks and CI/CD:** We utilize Git hooks such to ensure that only code adhering to our standards triggers the CI/CD, which maintains code quality and reduces the chance of production issues.
 
 # Commit Practices
 **Avoid force push unless really neccessary**
@@ -166,7 +171,7 @@ chmod +x pre-push
 
 # Collaborative Practices for Git
 **Peer Reviews:**
-- Every change undergoes areview to ensure code quality and consitency, but also share knowledge within the team. <br>
+- Every change undergoes a review to ensure code quality and consitency, but also share knowledge within the team. <br>
 
 **Regular Syncing:**
 - Regularly update your branches from main to minimize merge conflicts and integrate your changes smoothly.
