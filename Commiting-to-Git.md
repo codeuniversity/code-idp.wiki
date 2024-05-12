@@ -70,11 +70,36 @@ Good merges are characterized by thorough testing and inclusive reviews, which e
 
 ## Avoiding Poor Merges
 Avoid merges that skip process checks, such as bypassing tests or reviews, which can lead to unstable releases and technical debt.
-
+<br>
 
 
 # Git Hooks
-We use Git hooks to enforce our commit and branching standards automatically, supporting our team’s workflow efficiency.
+
+```
+       Local Repository                     Remote Repository                      CI/CD Pipeline
++--------------------------+            +-------------------------+            +---------------------+
+|                          |            |                         |            |                     |
+|  pre-commit              |            |   Pull Request Checks   |            |                     |
+|   +-----------+          |            |   +-------------------+ |            |                     |
+|   | Lint code |          |  push      |   | Automated Review  | |            |                     |
+|   +-----------+          |   +------> |   | Branch Protection | |            |                     |
+|                          |            |   +-------------------+ |            |                     |
+|  commit-msg              |            |                         |   trigger  |                     |
+|   +---------------+      |            |                         | +--------> | Automated Tests     |
+|   | Verify format |      |            |                         |            | Build Jobs          |
+|   +---------------+      |            |                         |            | Deployment Tasks    |
+|                          |            |                         |            |                     |
+|  pre-push                |            |                         |            |                     |
+|   +----------------+     |            |                         |            |                     |
+|   | Verify branch  |     |            |                         |            |                     |
+|   | names          |     |            |                         |            |                     |
+|   +----------------+     |            |                         |            |                     |
++--------------------------+            +-------------------------+            +---------------------+
+
+```
+Git Hooks are scripts that Git will execute before or after events such as commit, push, and branch creation.
+
+We use them to enforce out project's rules, and automate workflows. This helps us ensure that all team member's contributions meet the project's standards before they are integrated into the main branch.
 
 ## Commit-msg Hook
 There is a hook in place to prevent the team from doing commit messages that are not aligned with our designated format. `ADD:, FIX:, DEL:, or UPD:`
@@ -155,3 +180,5 @@ chmod +x pre-push
 - [Learn Git Branching](https://learngitbranching.js.org/)
 - [GitHub Learning Lab](https://github.com/apps/github-learning-lab)
 - [Git Visual Cheat Sheet](http://ndpsoftware.com/git-cheatsheet.html)
+- [Git Hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks)
+- [Atlassian Git Hooks Guide](https://www.atlassian.com/git/tutorials/git-hooks)
