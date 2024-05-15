@@ -11,7 +11,7 @@ This wiki is organized into several key sections, each tailored to address diffe
 - **[Writing the Code](https://github.com/codeuniversity/code-idp/wiki/Writing-the-Code)**: Learn about our coding standards, naming conventions, and the best practices we follow to write clean, maintainable code.
 - **[Security](https://github.com/codeuniversity/code-idp/wiki/Security)**: Learn about our security protocols, from how we handle sensitive data to how we protect our code from vulnerabilities.
 - **[Process Optimization & Efficiency](https://github.com/codeuniversity/code-idp/wiki/Process-Optimization-&-Efficiency)**: Learn about how we improve our processes through agile practices and feedback loops.
-- Resources -> WIP
+- [Resources](https://github.com/codeuniversity/code-idp/wiki/Resources) - All of the resources gathered in one place as a point of reference.
 
 
 
