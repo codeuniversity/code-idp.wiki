@@ -143,19 +143,30 @@ This hook is in place to maintain a consistency between all of the branch names 
 1. **Create the `pre-push` file in .git/hooks**
 ```sh
 #!/bin/sh
-# Check if branch name follows our agreed on format
+# Pre-push hook to run local unit tests
 
-# Get current branch name
+# Check if branch name follows our agreed on format
 branch_name=$(git rev-parse --abbrev-ref HEAD)
 
-# Check if the branch name fits format
 if ! echo "$branch_name" | grep -Eq "^(main|feature/.+|hotfix/.+)$"; then
-    echo "Error: Branch name '$branch_name' does not fit our naming convention"
+    echo "Error: Branch name '$branch_name' does not fit our naming convention."
     echo "Allowed patterns: 'main', 'feature/*', 'hotfix/*'"
     exit 1
 fi
 
 echo "Branch name fits naming convention."
+
+# Run local unit tests
+echo "Running local tests..."
+yarn test:all
+
+# Check if the tests were successful
+if [ $? -ne 0 ]; then
+  echo "Tests failed, aborting push."
+  exit 1
+fi
+
+echo "Tests passed - proceeding with push."
 exit 0
 ```
 
