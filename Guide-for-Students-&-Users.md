@@ -1,4 +1,4 @@
- ## Basic Steps
+ # Basic Steps
  
  Before you can proceed, we need a few things from you:
  
