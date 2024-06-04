@@ -66,13 +66,7 @@ Error message displayed upon entering an invalid email address
 
 We utilize Backstage, which is an open-source software framework designed specifically to create developer portals, to be the user-facing portal. This portal acts as a central hub, consolidating various tools and resources developers need to manage their projects in one place. It is an all-in-one platform for development activities.
 
-The platform is structured around two main GitHub repositories; one handles the Backstage setup and essential functions, while the other manages deployment pipelines and project-specific configurations. This separation adheres to the single responsibility principle, allowing for clearer maintenance and error handling. The [[CODE-IDP](https://github.com/codeuniversity/code-idp)](https://github.com/codeuniversity/code-idp) repository includes authentication components, templates, deployment files, and Backstage's CI/CD pipeline. The [[IDP-hosted-projects](https://github.com/codeuniversity/idp-hosted-projects)](https://github.com/codeuniversity/idp-hosted-projects) repository contains the deployment pipelines for the students’ projects, Docker images, submodules, Terraform files, and Helm chart files.
-
-We utilize Backstage, which is an open-source software framework designed specifically to create developer portals, to be the user-facing portal. This portal acts as a central hub, consolidating various tools and resources developers need to manage their projects in one place. It is an all-in-one platform for development activities.
-
 The platform is structured around two main GitHub repositories; one handles the Backstage setup and essential functions, while the other manages deployment pipelines and project-specific configurations. This separation adheres to the single responsibility principle, allowing for clearer maintenance and error handling. The [CODE-IDP repository](https://github.com/codeuniversity/code-idp) includes authentication components, templates, deployment files, and Backstage's CI/CD pipeline. The [IDP-hosted-projects repository](https://github.com/codeuniversity/idp-hosted-projects) contains the deployment pipelines for the students’ projects, Docker images, submodules, Terraform files, and Helm chart files.
-
-
 
 We centered our backend strategy around [Docker](https://www.docker.com/) and [GitHub Actions](https://docs.github.com/en/actions) which can be easily accessed through Backstage. These technologies form the core logical components of our project.
 
@@ -135,7 +129,7 @@ We adhere to GitOps principles by maintaining a single source of truth for our i
 
 ### For Initiating New Deployment
 
-The deployment process begins with the initiation of the [[create-image.yaml](http://.github/workflows/create-image.yml)](http://.github/workflows/create-image.yml) GitHub Action, which is critical in managing the structure and versioning of code within our system. The action operates as following:
+The deployment process begins with the initiation of the [create-image.yaml](http://.github/workflows/create-image.yml) GitHub Action, which is critical in managing the structure and versioning of code within our system. The action operates as follows:
 
 1. **Directory Check:** The action first verifies the presence of a directory named submissions-current-year (e.g., submissions-2024) in the idp-hosted-projects repository, which stores all student code. If this directory does not exist, it is created using parameters supplied from the Backstage template. This step ensures that all student projects are organized by year, simplifying management and retrieval.
 2. **Submodule Verification:** Next, GitHub Actions checks if a submodule for the student’s repository already exists within the appropriate yearly directory. If it exists, the deployment process is halted, and the user is prompted to initiate an update process instead of creating a new deployment. This prevents duplicate entries and maintains the integrity of the deployment history.
@@ -157,18 +151,18 @@ Once a submodule is successfully created or verified with no required updates, t
 
 The update process mirrors the initial deployment checks but with added steps to ensure the currency of the deployment:
 
-- **Update Trigger:** The [[update-image.yaml](http://.github/workflows/update-image.yml)](http://.github/workflows/update-image.yml) workflow is activated by user selection from the Backstage interface. It begins by checking for the existence of the submodule and its current state.
-- **Commit Comparison:** It compares the [[SHA](https://medium.com/technology-hits/git-fundamentals-understanding-sha-feature-branches-and-more-3220be937ce9#:~:text=In%20Git%2C%20every%20commit%2C%20file,that%20the%20object%20remains%20unchanged.)](https://medium.com/technology-hits/git-fundamentals-understanding-sha-feature-branches-and-more-3220be937ce9#:~:text=In Git%2C every commit%2C file,that the object remains unchanged.) of the latest commit at the HEAD of the submodule against the SHA of the latest commit in the student's repository. If there is a discrepancy between these SHAs, indicating changes in the repository, the workflow pulls these changes into the submodule, otherwise it is terminated.
+- **Update Trigger:** The [update-image.yaml](http://github.com/your-organization/your-repository/.github/workflows/update-image.yml) workflow is activated by user selection from the Backstage interface. It begins by checking for the existence of the submodule and its current state.
+- **Commit Comparison:** It compares the [SHA](https://medium.com/technology-hits/git-fundamentals-understanding-sha-feature-branches-and-more-3220be937ce9#:~:text=In%20Git%2C%20every%20commit%2C%20file,that%20the%20object%20remains%20unchanged.) of the latest commit at the HEAD of the submodule against the SHA of the latest commit in the student's repository. If there is a discrepancy between these SHAs, indicating changes in the repository, the workflow pulls these changes into the submodule, otherwise it is terminated.
 - **Docker Image Creation:** Following the update of the submodule with the latest changes, the process to create a new Docker image is initiated. This ensures that the deployment reflects the most current version of the student’s project.
 
 ### Automated Dockerization:
 
-The [[dockerise-image.yaml](http://.github/workflows/dockerise-image.yml)](http://.github/workflows/dockerise-image.yml) workflow is integral to our Docker operations, ensuring that our codebase adheres to the DRY (Don’t Repeat Yourself) principle. This workflow is automatically triggered for both new deployments and updates, performing the following functions:
+The [dockerise-image.yaml](http://github.com/your-organization/your-repository/.github/workflows/dockerise-image.yml) workflow is integral to our Docker operations, ensuring that our codebase adheres to the DRY (Don’t Repeat Yourself) principle. This workflow is automatically triggered for both new deployments and updates, performing the following functions:
 
 1. **Framework Detection:**
    1. **API Call:** The workflow initiates by calling the GitHub dependencies API, which scans the student’s repository to identify all the dependencies used within their application. 
    2. **Data Handling:** The API returns a JSON response listing these dependencies. The data is then saved to a JSON file for further processing.
-   3. **Framework Analysis:** Using the [[Jq](https://www.baeldung.com/linux/jq-command-json)](https://www.baeldung.com/linux/jq-command-json) command, the workflow extracts values from the JSON file to determine the application’s framework, such as whether it’s built with Express or Flask.
+   3. **Framework Analysis:** Using the [Jq command](https://www.baeldung.com/linux/jq-command-json), the workflow extracts values from the JSON file to determine the application’s framework, such as whether it’s built with Express or Flask.
 
 1. **Dockerfile Selection and Execution:**
    1. **Dockerfile Matching:** Depending on the identified framework, the appropriate Dockerfile, either for Node.js or Flask, is selected.
@@ -204,12 +198,12 @@ The deployment process in Kubernetes begins by integrating a GitHub submodule an
 
 **GKE Cluster Setup:**
 
-1. [**[Initial Configuration](https://github.com/codeuniversity/idp-hosted-projects/tree/main/gke-terraform-config)**](https://github.com/codeuniversity/idp-hosted-projects/tree/main/gke-terraform-config)**:**
+1. [**Initial Configuration**](https://github.com/codeuniversity/idp-hosted-projects/tree/main/gke-terraform-config): Before deploying Docker images, a Google Kubernetes Engine (GKE) cluster must be operational. If a cluster does not exist, it is created using specific Terraform configurations.
    1. **Cluster Existence:** Before deploying Docker images, a Google Kubernetes Engine (GKE) cluster must be operational. If a cluster does not exist, it is created using specific Terraform configurations.
-   2. **Terraform Activation:** The creation is triggered by the [[create-gke-cluster.yaml](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/create-gke-cluster.yml)](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/create-gke-cluster.yml) workflow, which initializes the necessary Terraform configurations.
+   2. **Terraform Activation:** The creation is triggered by the [create-gke-cluster.yaml](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/create-gke-cluster.yml) workflow, which initializes the necessary Terraform configurations.
 
-1. [**[Configuring the Kubernetes Cluster Using Terraform](https://github.com/codeuniversity/idp-hosted-projects/tree/main/kubernetes-terraform-config)**](https://github.com/codeuniversity/idp-hosted-projects/tree/main/kubernetes-terraform-config)**:**
-   1. **Service Account:** Specifies the service account (**TF_VAR_service_account**) used by Terraform to manage the cluster's resources. 
+1. [**Configuring the Kubernetes Cluster Using Terraform**](https://github.com/codeuniversity/idp-hosted-projects/tree/main/kubernetes-terraform-config): 
+   1. **Service Account:** Specifies the service account (**TF_VAR_service_account**) used by Terraform to manage the cluster's resources.
    2. **Project ID:** Identifies the Google Cloud project (**TF_VAR_project_id**) where the cluster resides.
    3. **Node Count:** Determines the maximum (**TF_VAR_max_node_count**) and initial (**TF_VAR_initial_node_count**) number of nodes that the cluster can scale to accommodate varying loads.
 
@@ -237,11 +231,12 @@ Since Kubernetes utilizes namespaces to organize deployments, we use the submiss
 
 Helm helps streamline deployment updates by removing a need for various commands, which we utilize by using the helm upgrade -i command.
 
-Another added benefit is that HELM uses templates within the [[CodeIdpChart](https://github.com/codeuniversity/idp-hosted-projects/tree/main/codeIdpChart)](https://github.com/codeuniversity/idp-hosted-projects/tree/main/codeIdpChart). These templates generate new Kubernetes configuration files with the updated information. This approach guarantees consistency in values and steps, regardless whether a deployment is being created or updated.
+Another added benefit is that HELM uses templates within the [CodeIdpChart](https://github.com/codeuniversity/idp-hosted-projects/tree/main/codeIdpChart). These templates generate new Kubernetes configuration files with the updated information. This approach guarantees consistency in values and steps, regardless whether a deployment is being created or updated.
 
 # 4. Tearing down clusters
 
-Since the deployments are only needed during assessment time, there is no need to keep the cluster running afterward and exhaust resources and finances. We leverage the benefits of using infrastructure as code (Terraform) and run a GitHub workflow that enables us to kill all the existing deployments simply by running [[delete-kubernetes-default-services.yaml](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/delete-kubernetes-default-services.yml)](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/delete-kubernetes-default-services.yml) workflow deletes the services and [[delete-gke-cluster.yaml ](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/delete-gke-cluster.yml)](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/delete-gke-cluster.yml)workflow destroys the cluster itself.
+Since the deployments are only needed during assessment time, there is no need to keep the cluster running afterward and exhaust resources and finances. We leverage the benefits of using infrastructure as code (Terraform) and run a GitHub workflow that enables us to kill all the existing deployments simply by running the [delete-kubernetes-default-services.yaml](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/delete-kubernetes-default-services.yml) workflow which deletes the services and the [delete-gke-cluster.yaml](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/delete-gke-cluster.yml) workflow destroys the cluster itself.
+
 
 # 5. Security and Authentication
 
@@ -251,8 +246,9 @@ This section aims to explain our current authentication approach and future plan
 
 **Current Setup:**
 
-- **Google OAuth Integration:** We implemented Google OAuth for authentication, allowing login and use access to users only to users with CODE email domains. To achieve this we used [[Backstage’s documentation](https://backstage.io/docs/auth/google/provider/)](https://backstage.io/docs/auth/google/provider/) on Google OAuth.
-- **Resolver and Testing:** The [[googleAuthResolver.ts](https://github.com/codeuniversity/code-idp/blob/main/packages/backend/src/plugins/plugins_helper/googleAuthResolver.ts)](https://github.com/codeuniversity/code-idp/blob/main/packages/backend/src/plugins/plugins_helper/googleAuthResolver.ts) file contains the custom resolver code for Google OAuth, accompanied by unit tests located in [[index.test.ts](https://github.com/codeuniversity/code-idp/blob/main/packages/backend/src/index.test.ts)](https://github.com/codeuniversity/code-idp/blob/main/packages/backend/src/index.test.ts).
+- **Google OAuth Integration:** We implemented Google OAuth for authentication, allowing login and use access to users only to users with CODE email domains. To achieve this we used [Backstage’s documentation on Google OAuth](https://backstage.io/docs/auth/google/provider/).
+- **Resolver and Testing:** The [googleAuthResolver.ts](https://github.com/codeuniversity/code-idp/blob/main/packages/backend/src/plugins/plugins_helper/googleAuthResolver.ts) file contains the custom resolver code for Google OAuth, accompanied by unit tests located in [index.test.ts](https://github.com/codeuniversity/code-idp/blob/main/packages/backend/src/index.test.ts).
+
 
 **Security Considerations:**
 
@@ -278,11 +274,11 @@ Local development utilizes Google OAuth for authentication, which requires two e
 - GOOGLE_CLIENT_ID
 - GOOGLE_CLIENT_SECRET
 
-These secrets are retrievable from your [[Google Cloud project](https://console.cloud.google.com/apis/credentials?project=code-idp)](https://console.cloud.google.com/apis/credentials?project=code-idp) under the name code-idp-local. You don’t need to recreate them unless absolutely necessary. If complete replacement is required, refer to the [[Backstage documentation](https://backstage.io/docs/auth/google/provider/)](https://backstage.io/docs/auth/google/provider/) for guidance.
+These secrets are retrievable from your [Google Cloud project](https://console.cloud.google.com/apis/credentials?project=code-idp) under the name code-idp-local. You don’t need to recreate them unless absolutely necessary. If complete replacement is required, refer to the [Backstage documentation](https://backstage.io/docs/auth/google/provider/) for guidance.
 
 **Granting Repository Access:**
 
-Follow the [[tutorial](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on)](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to grant the token permissions to modify code-idp within the codeuniversity organization. This repository utilizes SAML single sign-on for enhanced security.
+Follow the [tutorial](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to grant the token permissions to modify code-idp within the codeuniversity organization. This repository utilizes SAML single sign-on for enhanced security.
 
 **Testing Backstage Templates Locally:**
 
@@ -290,24 +286,24 @@ Testing changes made to Backstage templates requires a GitHub secret stored in y
 
 **Creating and Configuring the GitHub Token:**
 
-1. Follow this [[tutorial](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on)](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to create a GitHub token.
+1. Follow this [tutorial](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to create a GitHub token.
 2. During token creation, enable both workflow permissions and repo permissions.
-3. Add the generated token to your .env file with the name GITHUB_TOKEN
+3. Add the generated token to your .env file with the name GITHUB_TOKEN.
 
 **Granting Repository Access:**
 
-Follow this [[tutorial](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on)](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to grant the token permissions to modify code-idp within the codeuniversity organization. This repository utilizes SAML single sign-on for enhanced security.
+Follow this [tutorial](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on) to grant the token permissions to modify code-idp within the codeuniversity organization. This repository utilizes SAML single sign-on for enhanced security.
 
 **Creating New Templates:**
 
-For creating entirely new templates, refer to the [[Backstage documentation](https://backstage.io/docs/features/software-templates/writing-templates/)](https://backstage.io/docs/features/software-templates/writing-templates/) on template creation.
+For creating entirely new templates, refer to the [Backstage documentation](https://backstage.io/docs/features/software-templates/writing-templates/) on template creation.
 
 # 6. Next Steps after MVP
 
 For scaling the MVP up and making it capable of handling more students, it’s crucial to tackle the issues that would be introduced as the project grows:
 
 - Currently, the MVP isn’t equipped to handle real-world sensitive data.
-- The MVP doesn’t have test coverage as not all tests are implemented, refer to this [[document](https://docs.google.com/document/d/1280Pi_H7pJew03wy_I5YktjnnFhhkD69avFaFWOxhQk/edit?usp=sharing)](https://docs.google.com/document/d/1280Pi_H7pJew03wy_I5YktjnnFhhkD69avFaFWOxhQk/edit?usp=sharing) for a detailed explanation of the current test state.
+- The MVP doesn’t have test coverage as not all tests are implemented, refer to this [document](https://docs.google.com/document/d/1280Pi_H7pJew03wy_I5YktjnnFhhkD69avFaFWOxhQk/edit?usp=sharing) for a detailed explanation of the current test state.
 - The MVP doesn’t handle dealing with malicious code from the student’s repository and has not investigated its impact on deployment and creating Docker images.
 - The credits available on Google Cloud are limited and would only handle the scaling to up to 50 students. 
 - Multiple GitHub workflows with many values passed between them.
@@ -328,7 +324,7 @@ For scaling the MVP up and making it capable of handling more students, it’s c
 CODE Internal developer platform is a semester learning project led by Professor [Adam Roe](mailto:adam.roe@code.berlin) at CODE University. Please contact the designated person for questions. 
 
 - For questions related to the project and its future, contact [Adam Roe](mailto:adam.roe@code.berlin).
-- For questions related to collaboration and deployment of backstage itself, contact [[Antea Giljanovic](mailto:antea.giljanovic@code.berlin)](mailto:antea.giljanovic@code.berlin).
-- For questions about students’ deployments, e.g., HELM, github actions, Docker, contact [[Laurin Notemann](mailto:laurin.notemann@code.berlin)](mailto:laurin.notemann@code.berlin) or [[Menna Tullah Taha](mailto:menna.tullah.taha@code.berlin)](mailto:menna.tullah.taha@code.berlin).
-- For questions related to databases, please contact [[Julius de Weerth](mailto:julius.deweerth@code.berlin)](mailto:julius.deweerth@code.berlin) or [[Brenden Gammill](mailto:brenden.gammill@code.berlin)](mailto:brenden.gammill@code.berlin).
-- For questions related to authentication or students’ insight, contact [[Harry Tsang](mailto:harry.tsang@code.berlin)](mailto:harry.tsang@code.berlin) and [[Till Ermold](mailto:till.ermold@code.berlin)](mailto:till.ermold@code.berlin).
+- For questions related to collaboration and deployment of backstage itself, contact [Antea Giljanovic](mailto:antea.giljanovic@code.berlin).
+- For questions about students’ deployments, e.g., HELM, github actions, Docker, contact [Laurin Notemann](mailto:laurin.notemann@code.berlin) or [Menna Tullah Taha](mailto:menna.tullah.taha@code.berlin).
+- For questions related to databases, please contact [Julius de Weerth](mailto:julius.deweerth@code.berlin) or [Brenden Gammill](mailto:brenden.gammill@code.berlin).
+- For questions related to authentication or students’ insight, contact [Harry Tsang](mailto:harry.tsang@code.berlin) and [Till Ermold](mailto:till.ermold@code.berlin).
