@@ -13,6 +13,6 @@ This wiki is organized into several key sections, each tailored to address diffe
 - **[Process Optimization & Efficiency](https://github.com/codeuniversity/code-idp/wiki/Process-Optimization-&-Efficiency)**: Learn about how we improve our processes through agile practices and feedback loops.
 - [Resources](https://github.com/codeuniversity/code-idp/wiki/Resources) - All of the resources gathered in one place as a point of reference.
 
-
+Note to self: add in the missing links here
 
 
