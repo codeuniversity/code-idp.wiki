@@ -1,14 +1,13 @@
 # Testing Strategy Overview
 This document serves as the primary reference for the current testing state of the CODE internal developer platform, detailing our implemented user stories, functional requirements, and a comprehensive test plan to ensure product reliability and maintainability.
 
-## Importance of Testing 
-
-Generally when testing we'd like to see:
+**Generally when testing we'd like to see:**
 - Meets the design and development requirements
 - Correctly handles various input types
 - Performs functions within a reasonable timeframe
 - Remains usable and stable under different conditions.
 - Can be successfully installed and run in its intended environments.
+- Effectively sustains performance under high load conditions.
 
 # User Stories
 This platform is designed for CODE students who are new to web development who need experience working with the cloud or deploying their applications. It streamlines the deployment of public GitHub repositories using Express or Flask frameworks, providing a deployment URL accessible during the assessment phase.
