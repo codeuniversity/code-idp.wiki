@@ -71,7 +71,7 @@ Each test should be written twice, based on the deployment destination requireme
 
 1. **Cluster Creation**
    - The `create-gke-cluster` workflow successfully creates a Google Cloud Kubernetes cluster.
-2. 2. **Application Removal**
+2. **Application Removal**
    - The `delete-kubernetes-default-services` workflow removes all deployed applications in the cluster.
 3. **Cluster Teardown**
    - The `delete-gke-cluster` workflow successfully tears down the Kubernetes cluster.
