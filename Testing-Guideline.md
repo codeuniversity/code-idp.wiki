@@ -88,7 +88,7 @@ Each test should be written twice, based on the deployment destination requireme
 9. **Submodule Creation**
    - The `create-image` workflow successfully creates a new submodule for a given repository.
 10. **Submodule Update**
-   - The `update-image` workflow successfully updates an existing submodule to reflect changes in the corresponding repository.
+     - The `update-image` workflow successfully updates an existing submodule to reflect changes in the corresponding repository.
 
 ## Unit Tests
 1. **Google OAuth Email Validations**
@@ -119,7 +119,8 @@ The stage we are in right now is implementing end-to-end tests, specifically the
 When the User is logged in successfully, interacts with the initiate-deployment template, provides a public GitHub repository URL with a valid email address, and then chooses the create action to deploy an Express web application for the first time, they should receive an email containing their deployment.
 
 ## Road Blockers
-We only managed to successfully set up a Logged in test user account for the CODE Internal developer platform due to multiple issues we faced:
+We only managed to successfully create an open pull request for setting up a [a Logged-in test user account](https://github.com/codeuniversity/code-idp/pull/40) for the CODE Internal developer platform. 
+We did not merge it to Main as the E2E test is still unfinished due to multiple issues we faced while creating a user test account:
 
 1. Using real user accounts in testing is not feasible. This can cause issues if Google blocks these accounts or adds extra checks to test whether they are real users.
 2. Creating a dedicated testing account would be challenging as CODE accounts enforce two-factor authentication for all emails, and two-factor authentications aren’t suitable for automated testing.
@@ -137,9 +138,9 @@ It was more applicable to work with Cypress as it provided more flexibility when
 # Further Research Needed & Implications of Current Test State
 Tests should be independent and not rely on any third-party APIs. However, our logic relies on many calls to third-party APIs, such as deploying into a cluster or pushing a docker image to the Artifact Registry. 
 
-We needed more time to investigate the best approach for having an E2E test that is self-sufficient when our core logic relies on utilizing those APIs to achieve a successful 
+We needed more time to investigate the best approach for having an E2E test that is self-sufficient when our core logic relies on utilizing those APIs to achieve a successful deployment.
 
-Without E2E tests, we cannot rely on our CODE Internal developer platform, which means risks of sudden bugs facing the students. In addition to that, scaling the system isn’t applicable as we don’t have current confidence in the load the system has. We need to ensure that the configurations are working as intended.
+Without E2E tests, we cannot rely on our CODE Internal developer platform, which means risks of sudden bugs facing the students. In addition to that, scaling the system isn’t applicable as we don’t have current confidence in the load the system can handle, as load testing hasn't been performed yet. We need to ensure that the configurations are working as intended.
 
 Having unfinished E2E tests also surprises us with the costs of running the cluster as we can’t fully correlate the reasoning behind some expenses that could increase with failures. It also impacts security; the system isn’t ready to handle actual user data or to be used reliably during assessments.
 
