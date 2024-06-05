@@ -182,7 +182,7 @@ The [dockerise-image.yaml](http://github.com/your-organization/your-repository/.
 1. **Image Build and Storage:**
    1. **Naming Conventions:** The Docker images are tagged and named following a naming convention that includes the SHA values of the latest commit from the submodule, enhancing traceability and version control:
 
-europe-west10-docker.pkg.dev/code-idp/idp-artifact-registry/john-doe-repository-example:d6cd1e2bd19e03a81132a23b2025920577f84e37
+- `europe-west10-docker.pkg.dev/code-idp/idp-artifact-registry/john-doe-repository-example:d6cd1e2bd19e03a81132a23b2025920577f84e37`
 
 1. **Push and Trigger:** Following a successful push of the Docker image, the deployment workflow is automatically triggered, moving forward with the Kubernetes deployment using the newly created Docker image.
 
