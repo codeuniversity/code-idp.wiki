@@ -1,6 +1,6 @@
 # Introduction
 
-One of the biggest challenges beginners face in web development is deployment. It creates a hurdle – figuring out the cloud requires understanding complex concepts like [Kubernetes](https://kubernetes.io/) and choosing the right [service](https://cloud.google.com/learn/paas-vs-iaas-vs-saas). This can be overwhelming and slow down their learning.
+One of the biggest challenges beginners face in web development is deployment. It creates a hurdle – working with the cloud requires understanding complex concepts like [Kubernetes](https://kubernetes.io/) and choosing the right [service](https://cloud.google.com/learn/paas-vs-iaas-vs-saas). This can be overwhelming and slow down their learning.
 
 Our internal developer platform tackles this issue head-on by automating the deployment process for the two main frameworks used in the web development basics module: [Node.js Express](https://expressjs.com/) and [Flask](https://flask.palletsprojects.com/en/3.0.x/). This simplifies the experience for students, allowing them to focus on core development concepts.
 
@@ -66,7 +66,7 @@ Error message displayed upon entering an invalid email address
 
 We utilize Backstage, which is an open-source software framework designed specifically to create developer portals, to be the user-facing portal. This portal acts as a central hub, consolidating various tools and resources developers need to manage their projects in one place. It is an all-in-one platform for development activities.
 
-The platform is structured around two main GitHub repositories; one handles the Backstage setup and essential functions, while the other manages deployment pipelines and project-specific configurations. This separation adheres to the single responsibility principle, allowing for clearer maintenance and error handling. The [CODE-IDP repository](https://github.com/codeuniversity/code-idp) includes authentication components, templates, deployment files, and Backstage's CI/CD pipeline. The [IDP-hosted-projects repository](https://github.com/codeuniversity/idp-hosted-projects) contains the deployment pipelines for the students’ projects, Docker images, submodules, Terraform files, and Helm chart files.
+The platform is structured around two main GitHub repositories; one handles the Backstage setup and essential functions, while the other manages deployment pipelines and project-specific configurations. This separation adheres to the single responsibility principle, allowing for clearer maintenance and error handling. The [CODE-IDP repository](https://github.com/codeuniversity/code-idp) includes authentication components, templates, deployment files, and Backstage's CI/CD pipeline. The [idp-hosted-projects repository](https://github.com/codeuniversity/idp-hosted-projects) contains the deployment pipelines for the students’ projects, Docker images, submodules, Terraform files, and Helm chart files.
 
 We centered our backend strategy around [Docker](https://www.docker.com/) and [GitHub Actions](https://docs.github.com/en/actions) which can be easily accessed through Backstage. These technologies form the core logical components of our project.
 
@@ -114,7 +114,7 @@ We rely on multiple third-party APIs to handle the different system requirements
 
 The following diagram outlines the sequence from the GitHub Actions triggered to the deployment on Kubernetes. Detailed workflows include adding submodules to repositories, deducing the framework used, and using this information to build Docker images.![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXeKgEHUR8vBEe88ieMhUPAOXMG_nfCDAO2Tp74Ia5mKg0fcphXfStvUpttrJUl3iVaaql58FpV7h9Y_H7fJRGZbEtbhJnsDbPYV8tzeo6I1XWPaMarV7e6TMVxfx9Ko_uveSo4pzRLHO4UkFgceeC2l6rI?key=FYGGXd8zhxjJzrTVa3Fx1Q)
 
-## Docker and Kubernetes Usage (think if this should be deleted)
+## Docker and Kubernetes Usage
 
 - **Docker:** Packages student applications into containers, guaranteeing that the application runs consistently across different environments. We utilize custom Dockerfiles that are selected based on the application framework detected earlier in the process.
 - **Kubernetes:** Automates the deployment, scaling, and management of these containerized applications on Google Kubernetes Engine. The deployment process involves:
@@ -125,7 +125,7 @@ The following diagram outlines the sequence from the GitHub Actions triggered to
 
 ### GitOps Practices
 
-We adhere to GitOps principles by maintaining a single source of truth for our infrastructure definitions in the IDP-hosted-projects repository. This setup is fully automated and guided by user inputs via the Backstage interface.![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXeKgEHUR8vBEe88ieMhUPAOXMG_nfCDAO2Tp74Ia5mKg0fcphXfStvUpttrJUl3iVaaql58FpV7h9Y_H7fJRGZbEtbhJnsDbPYV8tzeo6I1XWPaMarV7e6TMVxfx9Ko_uveSo4pzRLHO4UkFgceeC2l6rI?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+We adhere to GitOps principles by maintaining a single source of truth for our infrastructure definitions in the idp-hosted-projects repository. This setup is fully automated and guided by user inputs via the Backstage interface.![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXeKgEHUR8vBEe88ieMhUPAOXMG_nfCDAO2Tp74Ia5mKg0fcphXfStvUpttrJUl3iVaaql58FpV7h9Y_H7fJRGZbEtbhJnsDbPYV8tzeo6I1XWPaMarV7e6TMVxfx9Ko_uveSo4pzRLHO4UkFgceeC2l6rI?key=FYGGXd8zhxjJzrTVa3Fx1Q)
 
 ### For Initiating New Deployment
 
@@ -188,7 +188,7 @@ europe-west10-docker.pkg.dev/code-idp/idp-artifact-registry/john-doe-repository-
 
 #### Best Practices and Workflow Efficiency
 
-Both Docker images adhere to the best practice for Docker container construction, making sure they're lightweight, secure and efficient. The automated workflows designed around these practices ensure that the Dockerization process is both reliable and consistent across various deployments.
+Both Docker images adhere to the best practice for [Docker container construction](https://cloud.google.com/architecture/best-practices-for-building-containers), ensuring they're lightweight, secure and efficient. The automated workflows designed around these practices ensure that the Dockerization process is reliable and consistent across various deployments.
 
 ### Kubernetes
 
@@ -202,17 +202,21 @@ The deployment process in Kubernetes begins by integrating a GitHub submodule an
    1. **Cluster Existence:** Before deploying Docker images, a Google Kubernetes Engine (GKE) cluster must be operational. If a cluster does not exist, it is created using specific Terraform configurations.
    2. **Terraform Activation:** The creation is triggered by the [create-gke-cluster.yaml](https://github.com/codeuniversity/idp-hosted-projects/blob/main/.github/workflows/create-gke-cluster.yml) workflow, which initializes the necessary Terraform configurations.
 
-1. [**Configuring the Kubernetes Cluster Using Terraform**](https://github.com/codeuniversity/idp-hosted-projects/tree/main/kubernetes-terraform-config): 
-   1. **Service Account:** Specifies the service account (**TF_VAR_service_account**) used by Terraform to manage the cluster's resources.
-   2. **Project ID:** Identifies the Google Cloud project (**TF_VAR_project_id**) where the cluster resides.
-   3. **Node Count:** Determines the maximum (**TF_VAR_max_node_count**) and initial (**TF_VAR_initial_node_count**) number of nodes that the cluster can scale to accommodate varying loads.
+1. [**Configuring the Kubernetes Cluster Using Terraform**](https://github.com/codeuniversity/idp-hosted-projects/tree/main/kubernetes-terraform-config):
+   1. **Inputs Required:**
+       1. **Service Account:** Specifies the service account (**TF_VAR_service_account**) used by Terraform to manage the cluster's resources.
+       2. **Project ID:** Identifies the Google Cloud project (**TF_VAR_project_id**) where the cluster resides.
+       3. **Node Count:** Determines the maximum (**TF_VAR_max_node_count**) and initial (**TF_VAR_initial_node_count**) number of nodes that the cluster can scale to accommodate varying loads.
 
-1. **Node Pool Customization:**
-   1. **Horizontal Scaling:** The cluster’s scaling strategy is set to horizontal scaling, which divides work among pools rather than increasing individual pod specifications.
-   2. **Custom Node Pool:** Replaces the default node pool with a custom one that supports preemptible VMs, optimizing both cost and resource usage. These VMs are configured to last up to 24 hours without an expiration time, ideal for short-term project assessments.
+   2. **Node Pool Customization:**
+       1. **Horizontal Scaling:** The cluster’s scaling strategy is set to horizontal scaling, which divides work among pools rather than increasing individual pod specifications.
+       2. **Custom Node Pool:** Replaces the default node pool with a custom one that supports preemptible VMs, optimizing both cost and resource usage. These VMs are configured to last up to 24 hours without an expiration time, ideal for short-term project assessments.
 
-1. **Resource Optimisation:**
-   1. **System Upgrade and Repairs:** Ensures that the node pool is capable of auto-repairing and upgrading, allowing for most optimal system performance and integrity.
+   3. **Resource Optimisation:**
+       1. **System Upgrade and Repairs:** Ensures that the node pool is capable of auto-repairing and upgrading, allowing for most optimal system performance and integrity.
+
+   4. **Namespace and Service Account Management:** 
+       1. **Kubernetes namespaces and service accounts:** Creates Kubernetes namespaces and service accounts, assigning appropriate roles and permissions to each, thus isolating and securing deployments within the cluster.
 
 ### Deploying Docker Images Using Helm Charts
 
@@ -220,18 +224,10 @@ We opted to use Helm as we expect approximately 20-50 deployments per semester, 
 
 **Helm Configurations:**
 
-- **Chart Setup:** Helm charts are utilized to define and execute the deployment processes. These charts configure how Docker images are deployed on the Kubernetes cluster, ensuring that each application is correctly instantiated with the necessary resources and configurations.
-- **Namespace and Service Account Management:** Helm also manages Kubernetes namespaces and service accounts, assigning appropriate roles and permissions to each, thus isolating and securing deployments within the cluster.
+ - **Deployment Naming and Updates:** Since Kubernetes utilizes namespaces to organize deployments, we use the submissions year as the namespace, where all deployments for that year reside. The deployment name itself follows the format github-username-github-repo-name-deployment. This way we can have multiple deployments without conflicts if needed.
 
-**Deployment Naming and Updates**
-
-Since Kubernetes utilizes namespaces to organize deployments, we use the submissions year as the namespace, where all deployments for that year reside. The deployment name itself follows the format github-username-github-repo-name-deployment. This way we can have multiple deployments without conflicts if needed.
-
-**Helm Upgrade and Template Consistency**
-
-Helm helps streamline deployment updates by removing a need for various commands, which we utilize by using the helm upgrade -i command.
-
-Another added benefit is that HELM uses templates within the [CodeIdpChart](https://github.com/codeuniversity/idp-hosted-projects/tree/main/codeIdpChart). These templates generate new Kubernetes configuration files with the updated information. This approach guarantees consistency in values and steps, regardless whether a deployment is being created or updated.
+ - **Helm Templates:** HELM uses templates within the [CodeIdpChart](https://github.com/codeuniversity/idp-hosted-projects/tree/main/codeIdpChart). These templates generate new Kubernetes configuration files with new or updated information provided through values.yaml so we end up with customized deployment, ingress and service for each application independently. 
+This approach guarantees consistency in values and steps, regardless whether a deployment is being created or updated. In addition to this Helm helps streamline the creates and updates of Kubernetes configurations by removing a need for various commands, which we utilize by using the helm upgrade -i command.
 
 # 4. Tearing down clusters
 
