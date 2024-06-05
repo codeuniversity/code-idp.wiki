@@ -13,7 +13,7 @@ This document outlines the automated deployment process facilitated by our platf
 
 # User Experience (UX)
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXfSQ4CPH8sohVPKUq528LU4ejmsaUzVyuvGXyOIKFbnFIaf-kUcJIxkPR0WcBke9CX4BOSTK37ewAFBDivAtlk7i4CYXr4K3G7q4SHodKuTTKcPg0ABQ5QmhTRsnwD-HNgxVY_nLOj8pRqV_JJm5r4iLOwN?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/template-screenshot.png?raw=true)
 
 Initiate deployment template
 
@@ -25,15 +25,15 @@ Initiate deployment template
 
 **Screenshots**:
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXexWpCVdi_eLETHaP2utV2T1P8U-mlyxApYGcOhljlE1QqSzT9Kt-sN8zy3eewVoFSeEqg2oEA5dw8059KiVmKPes-pqbXgdjQ1_4ObJaqwpxjgAkPqfIlGdi-w3wL3ifdIhFgMfpWqmoKGplOT3lnD6YQv?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/sign-in.png?raw=true)
 
 Login page.
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXcQ61Zk6YvSFWDqcl9PS8c7P-twN82rYhkMtNJwZujK8OjEQv0XGUIihdnuU4N1uytaw0KkB4m4NiPzixESv1H_R_K0A72RW1AyMhs4tu6ZvDz2uBEwNMKtIDrqS0J49d1VFegvkWu6wuonceklgrY4vGv3?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/catalog.png?raw=true)
 
 Home page after successful login.
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXfytgxMYY1tqdPJL23eMVMW1-qqsapy3JQJFSEM6m0wvL1Xsf6NTJvgsaCIoxc1t60p6zDVqsqyKcx5kXblrhDO_IcxLZcf1fkM9YrpbB76YnFjzmdWeZh2tKwASAhb-6v18crZwLzejcYrMjW18xphwCo?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/templates.png?raw=true)
 
 Templates to choose from
 
@@ -50,7 +50,7 @@ Upon Entering an invalid Github Repository URL, the user is prompted to match th
 
 `^https:\/\/github\.com\/**[**a-zA-Z0-9_-**]**+\/**[**a-zA-Z0-9_-**]**`
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXfx9eUAqrxE7zFQBBBU34xIgaZ4wyQCf_AKwKx_tVrL_DSoMHHg_o9w3ohurWN28eoReo3Iq2WwAB46Y1E3P42AOvhjAK2uY_y1BprSuOpcxPcgi7TEu8KaE7uHTM4YkQzj6ql8thM2aC52FTuBDO01_49P?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/invalid-repo.png?raw=true)
 
 Error message displayed for entering wrong GitHub repo URL
 
@@ -58,7 +58,7 @@ Error message displayed for entering wrong GitHub repo URL
 
 Upon Entering an invalid email address, the user is prompted to match the regex pattern: `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXe7iJ-1Gq2j8Yl10xM-1xk__4fgiZakSJqnhMowAF0t8ctxbJW2MbyyNJDZ_M2NbmD3gxcryhDvsak6lKcwD8YRpZ4dwj4IG8U1Sh75L_1PXkB9Vukawy7HN2Rl2tdgLOQpu04gbKe8R7wc8PEsY67WWyxU?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/invalid-email.png?raw=true)
 
 Error message displayed upon entering an invalid email address
 
@@ -87,7 +87,7 @@ To adhere to continuous integration and deployment, we chose GitHub Actions as o
 
 **Architecture Diagram:**
 
-![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXf6ftYWqRVUYFoQdjh7_lVt3MeRMpLuiQ_1huy9uuq0dVmu4517adV_135jZfgcVBHQucwEygb5vx15jWnvZnqcGcyTcjU6xA8ooiuZV-bOwkkVBWiO7eNK0C3ymphexIyrAe8ajicXrKX4dZGEkp0U8l8?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+![img](https://github.com/codeuniversity/code-idp/blob/main/backstage-screen-shots/architecture-diagram.png?raw=true)
 
 System components
 
@@ -112,7 +112,7 @@ We rely on multiple third-party APIs to handle the different system requirements
 
 ## Data-flow Diagram
 
-The following diagram outlines the sequence from the GitHub Actions triggered to the deployment on Kubernetes. Detailed workflows include adding submodules to repositories, deducing the framework used, and using this information to build Docker images.![img](https://lh7-eu.googleusercontent.com/docsz/AD_4nXeKgEHUR8vBEe88ieMhUPAOXMG_nfCDAO2Tp74Ia5mKg0fcphXfStvUpttrJUl3iVaaql58FpV7h9Y_H7fJRGZbEtbhJnsDbPYV8tzeo6I1XWPaMarV7e6TMVxfx9Ko_uveSo4pzRLHO4UkFgceeC2l6rI?key=FYGGXd8zhxjJzrTVa3Fx1Q)
+The following diagram outlines the sequence from the GitHub Actions triggered to the deployment on Kubernetes. Detailed workflows include adding submodules to repositories, deducing the framework used, and using this information to build Docker images.![img](https://github.com/codeuniversity/code-idp/blob/main/diagrams/flow-chart.jpeg?raw=true)
 
 ## Docker and Kubernetes Usage
 
