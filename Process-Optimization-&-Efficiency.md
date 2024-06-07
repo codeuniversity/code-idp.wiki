@@ -43,26 +43,49 @@ We adopted a more flexible, non-traditional Agile approach, focusing on flexibil
 
 # Implementing DORA Metrics with Grafana
 
-![Grafana Dashboard Overview](add-my-link-here-once-I-publish)
+[Grafana Dashboard](https://agiljanovic.grafana.net/d/iVcSTeyGz/github-metrics?orgId=1&var-datasource=adnywlr8pfksga&var-organization=codeuniversity&var-branch=main&var-repository=code-idp&from=now-7d&to=now)
 
 In order to enhance visibility into our development and deployment effectiveness, we integrated Grafana to track DevOps Research and Assessment (DORA) metrics. This implementation serves as a tool to assess our performance.
+
+## Logging in and Using the Dashboard
+
+### Logging in
+Open the [Grafana Dashboard Link](https://agiljanovic.grafana.net/d/iVcSTeyGz/github-metrics?orgId=1&var-datasource=adnywlr8pfksga&var-organization=codeuniversity&var-branch=main&var-repository=code-idp&from=now-7d&to=now) which should redirect you to our login page. In order to view the dashboard itself you need to be a part of the organization. In case you do not have and require access, please reach out to me. <br>
+![](https://cdn.discordapp.com/attachments/1217909956247031858/1248561454345486346/image.png?ex=66641cf7&is=6662cb77&hm=ff45267b8cb4f932427cc2b180b6a6920f31d709a6436fc1ece36a28409d6a5d&)
+
+### Using the Dashboard
+Once you are logged in you should have an overview over the whole dashboard. In case some variables are incorrectly loading you can fix it by inserting the following data:
+- **datasource:** code-idp-data
+- **Organization**: codeuniversity
+- **Repository**: code-idp
+- **Labels**: (null)
+- **Branch**: main
+- **Milestone**: (null)
+- **Toggles:** all of the 3 toggles on the bottom on.<br>
+![](https://cdn.discordapp.com/attachments/1217909956247031858/1248562765384257558/image.png?ex=66641e30&is=6662ccb0&hm=539b2defbadba9e51a4f5e019d67910b7058525310073f016108d2f38a926cd7&)
+
+### Adjusting the Timeframe
+Grafana defaults to `now-7d` when viewing dashboards. If you want the full overview of the entire priject's lifespan you can adjust it as follows:
+- Click on the timeframe button located on the upper right region and choose your preferred viewing timeframe.
+- Select `1st February` till `now` to have a full overview of the project. <br>
+![](https://cdn.discordapp.com/attachments/1217909956247031858/1248564576425869322/image.png?ex=66641fe0&is=6662ce60&hm=e34e67decf8a790868e8bb7ecb7983bf962144dd3cb8feded320f86f66738610&)
 
 ## Grafana Dashboard Features
 Our Grafana dashboard is designed to provide a clear visual representation of various key performances that help us monitor and improve our project workflows. Here's a breakdown of all of the metrics displayed on our dashboard:
 
-## Deployments
+### Deployments
 ![Deployment stats](https://cdn.discordapp.com/attachments/1238119667537809499/1248286990290522197/Screenshot_2024-06-06_at_16.46.44.png?ex=66631d5a&is=6661cbda&hm=a3b73119ef04db90f8515d9e34fe3a9177e3cdc589b1bd9c42b433c74ed47213&)
 - **Success and Failure Rates**: Tracks the success and failure percentages of deployments, helping us understand the reliability of our deployment processes.
    - **code-idp Deployment Successes**: Indicates successful deployment attempts of the `code-idp` repository.
    - **idp-hosted-projects Deployment Successes**: Shows the deployment success rate for the `idp-hosted-projects` repository.
 
-## Run Statistics
+### Run Statistics
 ![Run Stats](https://cdn.discordapp.com/attachments/1238119667537809499/1248287020594499718/Screenshot_2024-06-06_at_16.46.54.png?ex=66631d61&is=6661cbe1&hm=bb06ceb9eb40069c6e5ea576a2f907a1b5188951b912325ef59d59323542c2b6&)
 - **Total and Average Run Duration**: Provides insights into the operational efficiency.
    - **Total Run Duration**: The total time taken for all runs to complete.
    - **Longest and Shortest Run Duration**: Highlights the runs that took the longest and shortest times, showcasing the variability in run times.
 
-## Pull Request Management
+### Pull Request Management
 ![PR Timeline](https://cdn.discordapp.com/attachments/1238119667537809499/1248290559047630908/Screenshot_2024-06-06_at_17.00.57.png?ex=666320ad&is=6661cf2d&hm=5a8b0990c95fd498beee6658047c6932f5b75805cc6b6d83d803f6c087d41bca&)
 - **Pull Request Timeline**: Shows the frequency and timing of pull requests, which helps us track team activity and bottlenecks in code review processes. **Note:** The timeline is flipped here.
    - **Pull Requests Created:** Number of pull requests made over time.
@@ -73,7 +96,7 @@ These metrics that are set in place, but not being actively tracked, as we did n
 - Releases
 - Tags
 
-## Issue Tracking
+### Issue Tracking
 ![Issue Tracking](https://cdn.discordapp.com/attachments/1238119667537809499/1248290594787426324/Screenshot_2024-06-06_at_17.01.06.png?ex=666320b5&is=6661cf35&hm=d51868e9bf6a5cc98cbd4f051961c288f15aad20d2ff61e89f671ca7edd20402&)
 - **Issues Created and Closed**: Monitors how quickly our issues are being addressed and resolved within the project.
    - **Issues Created**: Total number of issues reported.
