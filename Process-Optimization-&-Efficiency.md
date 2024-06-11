@@ -51,7 +51,7 @@ In order to enhance visibility into our development and deployment effectiveness
 
 ### Logging in
 Open the [Grafana Dashboard Link](https://agiljanovic.grafana.net/d/iVcSTeyGz/github-metrics?orgId=1&var-datasource=adnywlr8pfksga&var-organization=codeuniversity&var-branch=main&var-repository=code-idp&from=now-7d&to=now) which should redirect you to our login page. In order to view the dashboard itself you need to be a part of the organization. In case you do not have and require access, please reach out to me. <br>
-![](https://cdn.discordapp.com/attachments/1217909956247031858/1248561454345486346/image.png?ex=66641cf7&is=6662cb77&hm=ff45267b8cb4f932427cc2b180b6a6920f31d709a6436fc1ece36a28409d6a5d&)
+<img src="https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.16.49.png?raw=true" width=50% />
 
 ### Using the Dashboard
 Once you are logged in you should have an overview over the whole dashboard. In case some variables are incorrectly loading you can fix it by inserting the following data:
@@ -62,31 +62,31 @@ Once you are logged in you should have an overview over the whole dashboard. In 
 - **Branch**: main
 - **Milestone**: (null)
 - **Toggles:** all of the 3 toggles on the bottom on.<br>
-![](https://cdn.discordapp.com/attachments/1217909956247031858/1248562765384257558/image.png?ex=66641e30&is=6662ccb0&hm=539b2defbadba9e51a4f5e019d67910b7058525310073f016108d2f38a926cd7&)
+![](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.17.50.png?raw=true)
 
 ### Adjusting the Timeframe
 Grafana defaults to `now-7d` when viewing dashboards. If you want the full overview of the entire priject's lifespan you can adjust it as follows:
 - Click on the timeframe button located on the upper right region and choose your preferred viewing timeframe.
 - Select `1st February` till `now` to have a full overview of the project. <br>
-![](https://cdn.discordapp.com/attachments/1217909956247031858/1248564576425869322/image.png?ex=66641fe0&is=6662ce60&hm=e34e67decf8a790868e8bb7ecb7983bf962144dd3cb8feded320f86f66738610&)
+<img src="https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.19.00.png?raw=true" width=50% />
 
 ## Grafana Dashboard Features
 Our Grafana dashboard is designed to provide a clear visual representation of various key performances that help us monitor and improve our project workflows. Here's a breakdown of all of the metrics displayed on our dashboard:
 
 ### Deployments
-![Deployment stats](https://cdn.discordapp.com/attachments/1238119667537809499/1248286990290522197/Screenshot_2024-06-06_at_16.46.44.png?ex=66631d5a&is=6661cbda&hm=a3b73119ef04db90f8515d9e34fe3a9177e3cdc589b1bd9c42b433c74ed47213&)
+![Deployment stats](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.27.35.png?raw=true)
 - **Success and Failure Rates**: Tracks the success and failure percentages of deployments, helping us understand the reliability of our deployment processes.
    - **code-idp Deployment Successes**: Indicates successful deployment attempts of the `code-idp` repository.
    - **idp-hosted-projects Deployment Successes**: Shows the deployment success rate for the `idp-hosted-projects` repository.
 
 ### Run Statistics
-![Run Stats](https://cdn.discordapp.com/attachments/1238119667537809499/1248287020594499718/Screenshot_2024-06-06_at_16.46.54.png?ex=66631d61&is=6661cbe1&hm=bb06ceb9eb40069c6e5ea576a2f907a1b5188951b912325ef59d59323542c2b6&)
+![Run Stats](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.27.42.png?raw=true)
 - **Total and Average Run Duration**: Provides insights into the operational efficiency.
    - **Total Run Duration**: The total time taken for all runs to complete.
    - **Longest and Shortest Run Duration**: Highlights the runs that took the longest and shortest times, showcasing the variability in run times.
 
 ### Pull Request Management
-![PR Timeline](https://cdn.discordapp.com/attachments/1238119667537809499/1248290559047630908/Screenshot_2024-06-06_at_17.00.57.png?ex=666320ad&is=6661cf2d&hm=5a8b0990c95fd498beee6658047c6932f5b75805cc6b6d83d803f6c087d41bca&)
+![PR Timeline](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2014.57.11.png?raw=true)
 - **Pull Request Timeline**: Shows the frequency and timing of pull requests, which helps us track team activity and bottlenecks in code review processes. **Note:** The timeline is flipped here.
    - **Pull Requests Created:** Number of pull requests made over time.
    - **Active Pull Requests:** Currently open pull requests and how long they have been active.
@@ -97,7 +97,7 @@ These metrics that are set in place, but not being actively tracked, as we did n
 - Tags
 
 ### Issue Tracking
-![Issue Tracking](https://cdn.discordapp.com/attachments/1238119667537809499/1248290594787426324/Screenshot_2024-06-06_at_17.01.06.png?ex=666320b5&is=6661cf35&hm=d51868e9bf6a5cc98cbd4f051961c288f15aad20d2ff61e89f671ca7edd20402&)
+![Issue Tracking](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.19.52.png?raw=true)
 - **Issues Created and Closed**: Monitors how quickly our issues are being addressed and resolved within the project.
    - **Issues Created**: Total number of issues reported.
    - **Active Issues**: Current open issues and their duration.
@@ -109,8 +109,8 @@ These metrics that are set in place, but not being actively tracked, as we did n
 - **Issue Tracking**: Number of issues created, current active issues, average time to close, and tracking within milestones.
 
 ## Data Insights Tab
-![Data Insights 1](https://cdn.discordapp.com/attachments/1238119667537809499/1248292477614428311/Screenshot_2024-06-06_at_17.08.33.png?ex=66632276&is=6661d0f6&hm=5665773c72a5c53b36b8326c448a3ede40f66f8364192620d36e5d2b39005b22&)<br>
-![Data Insights 2](https://cdn.discordapp.com/attachments/1238119667537809499/1248292511890276442/Screenshot_2024-06-06_at_17.08.42.png?ex=6663227e&is=6661d0fe&hm=c48dab8a00b2c2a0f34134844b8ad9e00852271d12c4eec77e2ba0a591264fac&)
+![Data Insights 1](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.20.02.png?raw=true)<br>
+![Data Insights 2](https://github.com/codeuniversity/code-idp/blob/main/images/Screenshot%202024-06-11%20at%2015.20.09.png?raw=true)
 This tab is located at the bottom of the dashboard and is desiged to provide the comprehensive dataset that is being fed into the dashboard, in case you we ever need more details when making data-driven decisions.
 
 - **Complete Data Visibility:** The entire view of the data is visible, allowing you to cross-reference and conduct comprehensive audits.
