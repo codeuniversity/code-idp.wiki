@@ -1,6 +1,15 @@
  # Introduction
 This section provides an in-depth overview of the platform focusing on users accessing, navigating and interacting with the platform efficiently. 
 
+[CODE-IDP Homepage](https://backstage-deployment-1006240973223.europe-west10.run.app/)
+
+You can sign in using your code email or github account email. 
+
+> [!NOTE]
+> As this is an ongoing experimental project, you may need to refresh browser if page doesn't load properly. 
+
+
+
 # Getting Started
 
 CODE-IDP is the platform to automate deployment of node and flask applications, centralize software components(Microservices, Websites, Libraries, APIs, Data pipelines, ML models ) and publish technical documentation. 
