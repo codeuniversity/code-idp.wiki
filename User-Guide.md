@@ -1,11 +1,13 @@
- # Basic Steps
- 
+ # Introduction
+This section provides an in-depth overview of the platform focusing on users accessing, navigating and interacting with the platform efficiently. 
+
+## How to Deploy Your Nodejs and Flask Applications
+  
  Before you can proceed, we need a few things from you:
  
 1. **Your Github Repository**
 
 You need to provide the name of your repository: `https://github.com/your-user-name/your-repo-name`
-
 
 2. **Your Database Credentials**
 
