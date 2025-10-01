@@ -324,4 +324,4 @@ CODE Internal developer platform is a semester learning project led by Professor
 - For questions about students’ deployments, e.g., HELM, github actions, Docker, contact [Laurin Notemann](mailto:laurin.notemann@code.berlin) or [Menna Tullah Taha](mailto:menna.tullah.taha@code.berlin).
 - For questions related to databases, please contact [Julius de Weerth](mailto:julius.deweerth@code.berlin) or [Brenden Gammill](mailto:brenden.gammill@code.berlin).
 - For questions related to authentication or students’ insight, contact [Harry Tsang](mailto:harry.tsang@code.berlin) and [Till Ermold](mailto:till.ermold@code.berlin).
-- For questions related to the current state of the code-idp [Yvette Nartey](mailto:yvette.nartey@code.berlin).
+- For questions related to the current state of the code-idp(backstage and authentication related), contact [Yvette Nartey](mailto:yvette.nartey@code.berlin).
